@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>MIKOBI CAR - Location de Véhicules de Prestige à Kinshasa</title>
+    
+    <!-- Tailwind CSS & Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff5c00",
+                        "primary-dark": "#e05200",
+                        "primary-light": "#ffefeb",
+                        "dark": "#0f172a",
+                        "dark-surface": "#1e293b",
+                        "background": "#f8fafc",
+                        "surface": "#ffffff",
+                        "surface-variant": "#f1f5f9",
+                        "body-text": "#334155",
+                        "muted": "#64748b"
+                    },
+                    spacing: {
+                        "section-padding": "96px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "display": ["Anton", "sans-serif"],
+                        "headline": ["Anton", "sans-serif"],
+                        "body": ["Hanken Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "4xl": "2rem"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS & Smooth Animations -->
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Card Hover Effect */
+        .premium-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .premium-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 20px 0 rgba(255, 92, 0, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff5c00;
+        }
+
+        /* Active Nav Link Effect */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0%;
+            height: 2px;
+            background-color: #ff5c00;
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-background text-body-text font-body antialiased selection:bg-primary selection:text-white overflow-x-hidden">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header id="main-header" class="w-full sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="flex justify-between items-center max-w-container-max mx-auto px-4 md:px-gutter h-20">
+            <!-- Brand Logo -->
+            <a href="#accueil" class="flex items-center gap-3 group">
+                <img alt="MIKOBI CAR Logo" class="h-10 w-10 object-cover bg-white rounded-full p-0.5 shadow-md border border-slate-200 group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK16W-QtIR8AeSs5qsftQcdSSKxKU4Us5657UaPzSFnq_uumo2yk-Vp098vLND9Vi7mFToWmitCKeyx9-mqJxiNHvjvOtsvLpkNflYFmS1oIUw_Z4Fn0BWdVXirK-m5jmQQ_T50Ba8geRkp0N1zH8fz-qXGb0BB35OH2OvL24aAIB0MWMCDfEze9ehwsi-_1MFHmIr9nZf_IUWtLgq3NBDkhvHZMuyohWlaswb6rimAcDwX2rrCAWU7g"/>
+                <span class="font-display text-2xl md:text-3xl text-dark tracking-tight uppercase">MIKOBI <span class="text-primary">CAR</span></span>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex gap-8 items-center font-medium text-sm text-slate-700 tracking-wide">
+                <a class="nav-link hover:text-primary transition-colors py-1" href="#accueil">Accueil</a>
+                <a class="nav-link hover:text-primary transition-colors py-1" href="#services">Services</a>
+                <a class="nav-link hover:text-primary transition-colors py-1" href="#flotte">Flotte</a>
+                <a class="nav-link hover:text-primary transition-colors py-1" href="#contact">Contact</a>
+            </nav>
+
+            <!-- Trailing CTA Action -->
+            <div class="hidden md:block">
+                <button onclick="openModal('Réservation Rapide')" class="bg-gradient-to-r from-primary to-primary-dark text-white font-semibold text-sm rounded-full px-6 py-2.5 shadow-md hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-95 transition-all duration-300">
+                    Réserver un véhicule
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2 text-dark focus:outline-none rounded-xl hover:bg-slate-100 transition-colors">
+                <span id="menu-icon" class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="fixed inset-x-0 top-20 bg-white/95 backdrop-blur-xl border-b border-slate-200 p-6 flex flex-col gap-6 shadow-2xl transform -translate-y-full opacity-0 pointer-events-none transition-all duration-300 md:hidden z-40 rounded-b-3xl">
+            <nav class="flex flex-col gap-4 font-semibold text-lg text-slate-800">
+                <a class="mobile-link hover:text-primary transition-colors py-2 border-b border-slate-100" href="#accueil">Accueil</a>
+                <a class="mobile-link hover:text-primary transition-colors py-2 border-b border-slate-100" href="#services">Services</a>
+                <a class="mobile-link hover:text-primary transition-colors py-2 border-b border-slate-100" href="#flotte">Flotte</a>
+                <a class="mobile-link hover:text-primary transition-colors py-2" href="#contact">Contact</a>
+            </nav>
+            <button onclick="openModal('Réservation Mobile'); toggleMobileMenu();" class="w-full bg-primary text-white font-semibold text-base py-3.5 rounded-2xl shadow-lg shadow-primary/20">
+                Réserver Maintenant
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="accueil" class="relative w-full min-h-[88vh] flex items-center bg-dark text-white overflow-hidden py-16">
+        <!-- Hero Background Image & Gradient Overlays -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Maybach MIKOBI CAR" class="w-full h-full object-cover object-center opacity-35 scale-105 animate-pulse" style="animation-duration: 10s;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWZo21xvlU6SFEwFLwLkIfNQkxbIO-wR2A4_K9qD1bnfWLBJRf_eglQ8PWtAHbk-0TGJyT4IRIVgpcDE28jFubRtqVvWtcSLGmDsn7_8mE0Q8vqc-ksKiJP13ylEUSOONFpKAp0o5atajpvpq3gNL0UBR0JWs5WvrKjskWuJR3YfwQW62LmkZ_f0EK2jqp4bckR3IhthNvohWhaJzfJ1Vdi-708Kg_Pfg2B0Mio2zhzG2mkQt4fUZV_OvPhr8xBhEXMl4"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-container-max mx-auto px-4 md:px-gutter flex flex-col items-start gap-6">
+            
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-primary-light border border-white/20 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest reveal">
+                <span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                Location de Véhicules de Prestige & Long Séjour
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl uppercase text-white leading-none max-w-4xl tracking-wide reveal">
+                LOUEZ L'EXCELLENCE AVEC <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-400 to-amber-300">MIKOBI CAR</span>
+            </h1>
+            
+            <p class="font-body text-base md:text-xl text-slate-300 max-w-2xl font-light leading-relaxed border-l-2 border-primary/80 pl-4 reveal">
+                Profitez de nos offres exclusives pour vos déplacements professionnels et personnels à Kinshasa. Une flotte récente, un service VIP et les meilleurs tarifs de la capitale.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-4 reveal">
+                <a href="#flotte" class="bg-gradient-to-r from-primary to-primary-dark text-white font-semibold text-base px-8 py-4 rounded-2xl shadow-xl shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                    Explorer la Flotte
+                </a>
+                <a href="#contact" class="bg-white/10 backdrop-blur-md text-white font-semibold text-base px-8 py-4 rounded-2xl border border-white/20 hover:bg-white hover:text-dark transition-all duration-300">
+                    Nous Contacter
+                </a>
+            </div>
+        </div>
+
+        <!-- Sleek Trust Bar -->
+        <div class="absolute bottom-0 left-0 w-full bg-slate-900/60 backdrop-blur-lg border-t border-white/10 py-4 z-20 hidden lg:block">
+            <div class="max-w-container-max mx-auto px-gutter flex justify-between items-center text-slate-300 text-xs font-medium uppercase tracking-wider">
+                <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-xl">verified</span> Véhicules Récents & Inspectés</div>
+                <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-xl">engineering</span> Entretien Premium Garanti</div>
+                <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-xl">payments</span> Tarifs Avantageux & Transparents</div>
+                <div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary text-xl">support_agent</span> Assistance VIP 24h/24 & 7j/7</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-section-padding bg-background relative">
+        <div class="max-w-container-max mx-auto px-4 md:px-gutter">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                <div>
+                    <span class="text-primary font-bold uppercase tracking-widest text-xs">Nos Solutions de Mobilité</span>
+                    <h2 class="font-headline text-3xl md:text-5xl uppercase text-dark mt-1">SERVICES SUR-MESURE</h2>
+                </div>
+                <p class="text-muted text-sm md:text-base max-w-md mt-2 md:mt-0 font-normal">
+                    Des prestations haut de gamme adaptées aux besoins des diplomates, délégués d'affaires et clients exigeants.
+                </p>
+            </div>
+
+            <!-- Bento Grid Services (Modern Luxury Cards) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <!-- Service 1: Long Séjour (Featured Card) -->
+                <div class="md:col-span-8 bg-dark text-white rounded-3xl p-8 md:p-10 relative overflow-hidden flex flex-col justify-end min-h-[380px] shadow-xl premium-card group reveal">
+                    <img class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9CSt4HP1FZo6d4Ct9TH6juKKIFTpjUaVYY3nD-IvpcQ4gCYSyO-b6nnYtxGsylp9yjBMA8Dk_zIntK-OlH5uVqRy2IF0px25qcSX1LPAki38na4UAXeoWDGsRN6_Rw9dGZ_kSMqmkAD0SvczsnjkCuHNqvNCC5YRJUN406W0C_SUiV1FSIhxROXrs0X9NdlChkl8LIVXtp5YaBNx3O9V8TzlTH3MwnurH8asRrL9r_CvRFXrn5Nmd8g" alt="Long séjour"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    
+                    <div class="relative z-10">
+                        <span class="bg-primary/90 backdrop-blur-md text-white font-semibold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-block mb-4 shadow-md">
+                            Offre Privilège • Jusqu'à -20%
+                        </span>
+                        <h3 class="font-headline text-3xl md:text-4xl uppercase mb-3 text-white">Location Long Séjour</h3>
+                        <p class="text-slate-300 text-sm md:text-base max-w-xl font-light mb-6 leading-relaxed">
+                            Solution idéale pour entreprises et missions prolongées à Kinshasa. Bénéficiez d'un tarif préférentiel sur-mesure et d'une assistance prioritaire dédiée.
+                        </p>
+                        <button onclick="openModal('Location Long Séjour')" class="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase hover:text-white transition-colors">
+                            En savoir plus <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Service 2: Courte Durée -->
+                <div class="md:col-span-4 bg-white border border-slate-200/80 rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-xl premium-card group reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-primary-light text-primary flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-2xl">timer</span>
+                        </div>
+                        <h3 class="font-headline text-2xl uppercase text-dark mb-2">Courte Durée</h3>
+                        <p class="text-muted text-sm leading-relaxed font-normal">La flexibilité totale pour vos événements, rendez-vous d'affaires ou escapades ponctuelles en ville.</p>
+                    </div>
+                    <button onclick="openModal('Location Courte Durée')" class="mt-8 inline-flex items-center gap-2 font-semibold text-xs uppercase tracking-wider text-dark group-hover:text-primary transition-colors">
+                        Découvrir <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                    </button>
+                </div>
+
+                <!-- Service 3: Chauffeur Privé -->
+                <div class="md:col-span-6 bg-gradient-to-br from-primary to-primary-dark text-white rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-xl shadow-primary/15 premium-card reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-2xl">person_play</span>
+                        </div>
+                        <h3 class="font-headline text-3xl uppercase mb-3">Chauffeur Professionnel</h3>
+                        <p class="text-white/90 text-sm md:text-base font-light leading-relaxed">
+                            Conduite sécurisée, discrétion et parfaite maîtrise des itinéraires de Kinshasa. Déplacez-vous l'esprit serein pour tous vos rendez-vous officiels.
+                        </p>
+                    </div>
+                    <button onclick="openModal('Chauffeur Professionnel')" class="mt-8 bg-dark text-white font-semibold text-sm uppercase px-6 py-3 rounded-xl self-start hover:bg-white hover:text-dark transition-all duration-300 shadow-md">
+                        Réserver un Chauffeur
+                    </button>
+                </div>
+
+                <!-- Service 4: Transfert Aéroport VIP -->
+                <div class="md:col-span-6 bg-white border border-slate-200/80 rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-sm hover:shadow-xl premium-card group reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-dark flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                            <span class="material-symbols-outlined text-2xl">flight_takeoff</span>
+                        </div>
+                        <h3 class="font-headline text-3xl uppercase text-dark mb-3">Transfert Aéroport VIP</h3>
+                        <p class="text-muted text-sm md:text-base leading-relaxed font-normal">
+                            Accueil sur-mesure dès votre arrivée à l'Aéroport International de N'djili. Prise en charge de vos bagages et acheminement vers votre résidence.
+                        </p>
+                    </div>
+                    <button onclick="openModal('Transfert Aéroport')" class="mt-8 inline-flex items-center gap-2 font-semibold text-xs uppercase tracking-wider text-primary hover:text-dark transition-colors">
+                        Organiser un transfert <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FLEET / FLOTTE SECTION ==================== -->
+    <section id="flotte" class="py-section-padding bg-slate-100/70 border-y border-slate-200/60">
+        <div class="max-w-container-max mx-auto px-4 md:px-gutter">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 reveal">
+                <div>
+                    <span class="text-primary font-bold uppercase tracking-widest text-xs">Notre Garage Prestige</span>
+                    <h2 class="font-headline text-3xl md:text-5xl uppercase text-dark mt-1">FLOTTE DISPONIBLE</h2>
+                </div>
+                <p class="text-muted text-sm max-w-sm mt-2 md:mt-0 font-normal">Véhicules de luxe récents, rigoureusement entretenus et prêts pour la route.</p>
+            </div>
+
+            <!-- Sleek Filter Buttons & Live Search -->
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-10 reveal">
+                <!-- Category Filter Pills -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2 w-full md:w-auto">
+                    <button data-filter="all" class="filter-btn active px-6 py-2.5 bg-primary text-white font-medium text-xs uppercase tracking-wider rounded-full shadow-md shadow-primary/20 transition-all duration-300">Tous</button>
+                    <button data-filter="luxe" class="filter-btn px-6 py-2.5 bg-white text-slate-700 hover:bg-slate-200 font-medium text-xs uppercase tracking-wider rounded-full border border-slate-200 transition-all duration-300">Luxe</button>
+                    <button data-filter="suv" class="filter-btn px-6 py-2.5 bg-white text-slate-700 hover:bg-slate-200 font-medium text-xs uppercase tracking-wider rounded-full border border-slate-200 transition-all duration-300">4x4 / SUV</button>
+                    <button data-filter="utilitaire" class="filter-btn px-6 py-2.5 bg-white text-slate-700 hover:bg-slate-200 font-medium text-xs uppercase tracking-wider rounded-full border border-slate-200 transition-all duration-300">Utilitaire</button>
+                </div>
+
+                <!-- Modern Search Bar -->
+                <div class="relative w-full md:w-80">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-muted">search</span>
+                    <input id="car-search" type="text" placeholder="Rechercher un modèle..." class="w-full pl-11 pr-4 py-2.5 rounded-full border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all shadow-sm"/>
+                </div>
+            </div>
+
+            <!-- Fleet Cards Grid -->
+            <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Vehicle Card 1 -->
+                <article class="car-card luxe bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-2xl premium-card flex flex-col justify-between reveal" data-category="luxe" data-name="Lexus LX 570">
+                    <div>
+                        <div class="relative h-60 bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 flex items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-dark text-white font-display text-lg px-3.5 py-1 rounded-full shadow-md">100$ <span class="text-xs font-body font-normal text-slate-300">/jour</span></span>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA31Vtaj0v7CDUXNIwkWLD7k2koKNEgouIrRaKPxG_t-ZgGtv8xLNiSJZk8BbkDNDUz-zDL5oNntz6gjdpSFOnhAO5xXAQH2ns7e6YiLnmd7AqDPv9pHaSphAU79hYp5GpyT7-mWbrb5ajAAaciYtbonxuAlGGN7Ww_3L4DyoN5W7qXzrlsQW6uUU4XGYwQovYOux3HSV5L419YCNTd5n8bK6dYelPrvLeSmdrTVE0-Z78Z1VyOyPryLsy6C55x40c91iQ" alt="Lexus LX 570" class="h-full object-contain hover:scale-105 transition-transform duration-500"/>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-widest">Gamme VIP</span>
+                            <h3 class="font-headline text-2xl uppercase text-dark mt-0.5">Lexus LX 570</h3>
+                            
+                            <div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-100 text-xs font-medium text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">settings</span> Auto</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">ac_unit</span> Clim</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">group</span> 7 Places</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('Lexus LX 570')" class="w-full bg-slate-900 text-white font-semibold text-sm uppercase py-3.5 rounded-xl hover:bg-primary transition-colors shadow-md">
+                            Réserver Ce Véhicule
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Vehicle Card 2 -->
+                <article class="car-card luxe bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-2xl premium-card flex flex-col justify-between reveal" data-category="luxe" data-name="Mercedes Maybach">
+                    <div>
+                        <div class="relative h-60 bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 flex items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-dark text-white font-display text-lg px-3.5 py-1 rounded-full shadow-md">250$ <span class="text-xs font-body font-normal text-slate-300">/jour</span></span>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZjIp3RL2r6gp4PKAIFH8hg3Jdzzr7iCj1QveISZcwdyZyzuJhFKTm15aK4H7_n-WsFfTj5_biRShJI3aaGyC6YYw6zhLJDhmbZfZ3Enhn8ab0IIj_1GiNq-70P2eagSDNDDR3UDg6jmrno9k6-ZpuycOFZ_1Uk5AQrbBv2vK-j_gtyvzw823utdIG01ChNReMSwuAUjyj4STmp0YDu6xoEAtZvbTAPOWrnVa8UW0nGWTevPjuy4zpEmmeEramQcJtbs8" alt="Mercedes Maybach" class="h-full object-contain hover:scale-105 transition-transform duration-500"/>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-widest">Ultra Luxe</span>
+                            <h3 class="font-headline text-2xl uppercase text-dark mt-0.5">Mercedes Maybach</h3>
+                            
+                            <div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-100 text-xs font-medium text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">settings</span> Auto</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">ac_unit</span> Clim</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">group</span> 4 Places</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('Mercedes Maybach')" class="w-full bg-slate-900 text-white font-semibold text-sm uppercase py-3.5 rounded-xl hover:bg-primary transition-colors shadow-md">
+                            Réserver Ce Véhicule
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Vehicle Card 3 -->
+                <article class="car-card suv bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-2xl premium-card flex flex-col justify-between reveal" data-category="suv" data-name="Toyota Fortuner">
+                    <div>
+                        <div class="relative h-60 bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 flex items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-dark text-white font-display text-lg px-3.5 py-1 rounded-full shadow-md">120$ <span class="text-xs font-body font-normal text-slate-300">/jour</span></span>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGE6f65qpi_WtEtbLnXDSUs1tdKzAs8-X3mr2GsXzbQ-ZURcZlL3pAF-Rb2m4WqBUHAgwf3b3DB1lk2KNdZNXYTaMEgR-2mW4w6QxNQNc23T6yyjZVscv3VFCmw2hILDJeCJL3wLCfFLUx6X9bV8vRYJvWW0lFhSBMcz5VNb5IC0yk3AorQuID2KvwYlD5EqPW8ICx1qYrUTFV6VZRnwinEROOhBW93TUMaBUUK2diroyrr68KonZj2g" alt="Toyota Fortuner" class="h-full object-contain hover:scale-105 transition-transform duration-500"/>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-widest">Tout Terrain</span>
+                            <h3 class="font-headline text-2xl uppercase text-dark mt-0.5">Toyota Fortuner</h3>
+                            
+                            <div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-100 text-xs font-medium text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">settings</span> Auto</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">explore</span> 4x4</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">group</span> 7 Places</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('Toyota Fortuner')" class="w-full bg-slate-900 text-white font-semibold text-sm uppercase py-3.5 rounded-xl hover:bg-primary transition-colors shadow-md">
+                            Réserver Ce Véhicule
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Vehicle Card 4 -->
+                <article class="car-card suv bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-2xl premium-card flex flex-col justify-between reveal" data-category="suv" data-name="Hummer H3">
+                    <div>
+                        <div class="relative h-60 bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 flex items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-dark text-white font-display text-lg px-3.5 py-1 rounded-full shadow-md">150$ <span class="text-xs font-body font-normal text-slate-300">/jour</span></span>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc0E3b2kUCePW3lSqR_cEkg-SHpDWaM2eCIN7MffyVY-HnMvv4J2wkhK02T3JjdZ16EU4h59kSrGAg-hfsZCwv_XEiflcKF1OaenO66R4crXYhX4_gbT26SSep7v_ZCPmEKzygAaBir51f3A6t3_MnY6JNPNDc1xHb6eRIiYTpvVpNYQnoLh63sd-NLCIzxIWB4Plfx4J1Hojgkjp14udSaCTikWdYTJG1RE8JeL8X1k1sx3YWCpXYn7I1L7gL_Tfr15w" alt="Hummer H3" class="h-full object-contain hover:scale-105 transition-transform duration-500"/>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-widest">Puissance & Presta</span>
+                            <h3 class="font-headline text-2xl uppercase text-dark mt-0.5">Hummer H3</h3>
+                            
+                            <div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-100 text-xs font-medium text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">settings</span> Auto</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">ac_unit</span> Clim</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">group</span> 5 Places</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('Hummer H3')" class="w-full bg-slate-900 text-white font-semibold text-sm uppercase py-3.5 rounded-xl hover:bg-primary transition-colors shadow-md">
+                            Réserver Ce Véhicule
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Vehicle Card 5 -->
+                <article class="car-card utilitaire bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-2xl premium-card flex flex-col justify-between reveal" data-category="utilitaire" data-name="Toyota Hilux">
+                    <div>
+                        <div class="relative h-60 bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 flex items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-dark text-white font-display text-lg px-3.5 py-1 rounded-full shadow-md">90$ <span class="text-xs font-body font-normal text-slate-300">/jour</span></span>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwg6HeJ4a-mB8zibG0_BmkGUpAaPqviUsKEbCpDdKn4DujuSE31rgg9VAcikeRCO2j9Gb4cCYlb-9N24gF5SwgGDv2v_mOwwg4OgWR4_kL6wHtnkd3c8YsOMtvdw15LKYqnclLo6_iRnbjQxPrOIsGYG4tdBsXkTUien2NCcBTqsAB6-NfEG7EYzHDQ4AbfJT12BAbXERkzaYBH00GL46V08LF3EJEN_gpvIGMEXk5rcLZTQTiEizVJ9Hg_v1lTFqQp9U" alt="Toyota Hilux" class="h-full object-contain hover:scale-105 transition-transform duration-500"/>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-widest">Pick-Up Robuste</span>
+                            <h3 class="font-headline text-2xl uppercase text-dark mt-0.5">Toyota Hilux</h3>
+                            
+                            <div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-100 text-xs font-medium text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">settings</span> Manuel</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">explore</span> 4x4</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">group</span> 5 Places</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('Toyota Hilux')" class="w-full bg-slate-900 text-white font-semibold text-sm uppercase py-3.5 rounded-xl hover:bg-primary transition-colors shadow-md">
+                            Réserver Ce Véhicule
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Vehicle Card 6 -->
+                <article class="car-card luxe bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-2xl premium-card flex flex-col justify-between reveal" data-category="luxe" data-name="Cadillac Escalade">
+                    <div>
+                        <div class="relative h-60 bg-gradient-to-b from-slate-50 to-slate-100/50 p-6 flex items-center justify-center">
+                            <span class="absolute top-4 right-4 bg-dark text-white font-display text-lg px-3.5 py-1 rounded-full shadow-md">200$ <span class="text-xs font-body font-normal text-slate-300">/jour</span></span>
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdZiZhUvDcs2dMWhrz8RibBiz9WGBKcZaYkSTFFusnQ8eSm_FjodroIjSbLAwnm-ZeucHM35OG_epLkOTFpx5b6dkplm3rbq5b1nbDYZavWg8JFRIghXhCHJeeimeAqhFjDvmZ3S1OWf4MvlDzQ2gNb12efzbV6NjYIMRJTrOL1C3HbhuCEpYbFw_zhc1tNbMOJnZB-Z6qS_AzGxvr0Tvg4LOAMEv1k6vqUHMhFze1cvUhrgaiyqYM_Db67VGbxD4nvL8" alt="Cadillac Escalade" class="h-full object-contain hover:scale-105 transition-transform duration-500"/>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-primary uppercase tracking-widest">Luxe Américain</span>
+                            <h3 class="font-headline text-2xl uppercase text-dark mt-0.5">Cadillac Escalade</h3>
+                            
+                            <div class="flex items-center gap-4 mt-4 py-3 border-y border-slate-100 text-xs font-medium text-slate-600">
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">settings</span> Auto</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">ac_unit</span> Clim</span>
+                                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base text-primary">group</span> 7 Places</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openModal('Cadillac Escalade')" class="w-full bg-slate-900 text-white font-semibold text-sm uppercase py-3.5 rounded-xl hover:bg-primary transition-colors shadow-md">
+                            Réserver Ce Véhicule
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Empty Search Results Message -->
+            <div id="no-results" class="hidden text-center py-16">
+                <div class="w-16 h-16 rounded-full bg-slate-200 text-muted flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-3xl">directions_car_off</span>
+                </div>
+                <h4 class="font-headline text-xl text-dark uppercase">Aucun véhicule trouvé</h4>
+                <p class="text-muted text-sm mt-1">Essayez de modifier votre recherche ou votre filtre.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & LOCATION SECTION ==================== -->
+    <section id="contact" class="py-section-padding bg-surface">
+        <div class="max-w-container-max mx-auto px-4 md:px-gutter">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Info Column -->
+                <div class="lg:col-span-5 flex flex-col justify-between reveal">
+                    <div>
+                        <span class="text-primary font-bold uppercase tracking-widest text-xs">À Votre Écoute</span>
+                        <h2 class="font-headline text-3xl md:text-5xl uppercase text-dark mt-1 mb-4">CONTACTEZ-NOUS</h2>
+                        <p class="text-muted text-base font-normal leading-relaxed mb-8">
+                            Notre équipe dédiée vous accueille au cœur de Kinshasa pour répondre à vos demandes de réservation et de cotation personnalisée.
+                        </p>
+
+                        <!-- Contact Info Cards -->
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark text-sm uppercase">Adresse</h4>
+                                    <p class="text-muted text-sm mt-0.5">Nouvelle Galerie Présidentielle, Ascenseur B, 25e niveau<br/><span class="text-slate-700 font-medium">Réf : En face de Kin Mart, Kinshasa</span></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark text-sm uppercase">Téléphone & WhatsApp</h4>
+                                    <p class="font-bold text-primary text-lg mt-0.5">+243 980 692 439</p>
+                                    <p class="text-xs text-muted">Disponible 24h/24 & 7j/7</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined">mail</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark text-sm uppercase">Email</h4>
+                                    <p class="text-muted text-sm mt-0.5">contact@mikobicar.cd</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Column -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 md:p-10 border border-slate-200/80 shadow-xl reveal">
+                    <h3 class="font-headline text-2xl uppercase text-dark mb-2">Envoyer un Message</h3>
+                    <p class="text-muted text-sm mb-6">Remplissez ce formulaire pour recevoir un devis rapide.</p>
+                    
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="flex flex-col gap-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-semibold text-xs uppercase text-slate-700" for="nom">Nom Complet *</label>
+                                <input required type="text" id="nom" placeholder="Ex: Jean Lumumba" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"/>
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="font-semibold text-xs uppercase text-slate-700" for="phone">Téléphone / WhatsApp *</label>
+                                <input required type="tel" id="phone" placeholder="+243 ..." class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"/>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-semibold text-xs uppercase text-slate-700" for="email">Adresse Email</label>
+                            <input type="email" id="email" placeholder="nom@exemple.cd" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"/>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-semibold text-xs uppercase text-slate-700" for="sujet">Sujet de votre demande</label>
+                            <select id="sujet" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all">
+                                <option value="reservation">Réservation de Véhicule</option>
+                                <option value="long-sejour">Offre Long Séjour</option>
+                                <option value="chauffeur">Service de Chauffeur VIP</option>
+                                <option value="autre">Autre Demande</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-semibold text-xs uppercase text-slate-700" for="message">Message *</label>
+                            <textarea required id="message" rows="4" placeholder="Précisez les dates et vos besoins..." class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-white transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="bg-gradient-to-r from-primary to-primary-dark text-white font-semibold text-base py-4 rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            Envoyer la demande <span class="material-symbols-outlined text-sm align-middle ml-1">send</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="w-full bg-slate-950 text-white pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-container-max mx-auto px-4 md:px-gutter">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-12 border-b border-slate-800">
+                
+                <!-- Brand Info -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <span class="font-display text-3xl text-primary tracking-wide uppercase">MIKOBI CAR</span>
+                    <p class="text-xs text-slate-400 mt-1">KINSHASA VELOCITY • KINSHASA, RDC</p>
+                </div>
+
+                <!-- Footer Quick Links -->
+                <nav class="flex flex-wrap justify-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#accueil" class="hover:text-primary transition-colors">Accueil</a>
+                    <a href="#services" class="hover:text-primary transition-colors">Services</a>
+                    <a href="#flotte" class="hover:text-primary transition-colors">Flotte</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+                </nav>
+
+                <!-- Direct Call Badge -->
+                <a href="tel:+243980692439" class="bg-white/10 hover:bg-primary text-white px-5 py-2.5 rounded-full font-semibold text-sm border border-white/20 transition-all duration-300">
+                    +243 980 692 439
+                </a>
+            </div>
+
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>© 2024 MIKOBI CAR. Tous droits réservés.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300 transition-colors">Mentions Légales</a>
+                    <a href="#" class="hover:text-slate-300 transition-colors">Conditions de Location</a>
+                    <a href="#" class="hover:text-slate-300 transition-colors">Assurances</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE RÉSERVATION ELEGANTE ==================== -->
+    <div id="booking-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 relative shadow-2xl scale-95 transition-all duration-300 border border-slate-100" id="modal-container">
+            
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-dark transition-colors w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">close</span>
+            </button>
+
+            <span class="text-xs font-bold text-primary uppercase tracking-widest">Réservation Express</span>
+            <h3 id="modal-title" class="font-headline text-2xl uppercase text-dark mb-4">RÉSERVER UN VÉHICULE</h3>
+            
+            <form onsubmit="handleModalSubmit(event)" class="flex flex-col gap-4">
+                <div>
+                    <label class="text-xs font-semibold uppercase text-slate-600">Véhicule / Option</label>
+                    <input type="text" id="modal-car-input" readonly class="w-full p-3 bg-slate-50 rounded-xl font-semibold text-primary border border-slate-200 text-sm mt-1"/>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold uppercase text-slate-600">Votre Nom Complet *</label>
+                    <input required type="text" placeholder="Entrez votre nom" class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 mt-1"/>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold uppercase text-slate-600">Téléphone / WhatsApp *</label>
+                    <input required type="tel" placeholder="+243 ..." class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 mt-1"/>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs font-semibold uppercase text-slate-600">Date souhaitée</label>
+                        <input type="date" class="w-full p-3 rounded-xl border border-slate-200 text-sm mt-1"/>
+                    </div>
+                    <div>
+                        <label class="text-xs font-semibold uppercase text-slate-600">Durée (Jours)</label>
+                        <input type="number" min="1" value="1" class="w-full p-3 rounded-xl border border-slate-200 text-sm mt-1"/>
+                    </div>
+                </div>
+
+                <button type="submit" class="mt-2 bg-primary text-white font-semibold text-base py-3.5 rounded-xl shadow-lg shadow-primary/25 hover:bg-primary-dark transition-all">
+                    Confirmer la demande
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. MOBILE DRAWER TOGGLE ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        function toggleMobileMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                menuIcon.textContent = 'close';
+            } else {
+                mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                menuIcon.textContent = 'menu';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+
+        // --- 2. SCROLL REVEAL ANIMATIONS ---
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 80;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // --- 3. FLEET FILTER & LIVE SEARCH ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const carCards = document.querySelectorAll('.car-card');
+        const searchInput = document.getElementById('car-search');
+        const noResults = document.getElementById('no-results');
+
+        let currentFilter = 'all';
+        let currentSearchQuery = '';
+
+        function filterFleet() {
+            let visibleCount = 0;
+
+            carCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const carName = card.getAttribute('data-name').toLowerCase();
+
+                const matchesFilter = (currentFilter === 'all' || category === currentFilter);
+                const matchesSearch = carName.includes(currentSearchQuery.toLowerCase());
+
+                if (matchesFilter && matchesSearch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-white', 'shadow-md', 'shadow-primary/20', 'active');
+                    b.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+                });
+
+                btn.classList.add('bg-primary', 'text-white', 'shadow-md', 'shadow-primary/20', 'active');
+                btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+
+                currentFilter = btn.getAttribute('data-filter');
+                filterFleet();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            filterFleet();
+        });
+
+        // --- 4. MODAL LOGIC ---
+        const modal = document.getElementById('booking-modal');
+        const modalContainer = document.getElementById('modal-container');
+        const modalCarInput = document.getElementById('modal-car-input');
+        const modalTitle = document.getElementById('modal-title');
+
+        function openModal(carName) {
+            modalCarInput.value = carName || "Réservation Générale";
+            modalTitle.textContent = carName ? `RÉSERVER : ${carName}` : "RÉSERVER UN VÉHICULE";
+            
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100', 'pointer-events-auto');
+            modalContainer.classList.remove('scale-95');
+            modalContainer.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.classList.remove('opacity-100', 'pointer-events-auto');
+            modalContainer.classList.add('scale-95');
+            modalContainer.classList.remove('scale-100');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // --- 5. FORM SUBMIT HANDLERS ---
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Votre message a été transmis avec succès à MIKOBI CAR. Notre équipe vous recontactera sous peu.');
+            e.target.reset();
+        }
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            alert('Merci ! Votre demande de réservation a été envoyée. Un agent MIKOBI CAR vous contactera directement.');
+            closeModal();
+            e.target.reset();
+        }
+
+        // --- 6. NAVBAR ELEVATION ON SCROLL ---
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                header.classList.add('shadow-md', 'h-16');
+                header.classList.remove('h-20');
+            } else {
+                header.classList.remove('shadow-md', 'h-16');
+                header.classList.add('h-20');
+            }
+        });
+    </script>
+</body>
+</html>
